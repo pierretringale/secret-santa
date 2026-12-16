@@ -1,4 +1,4 @@
-// [TIRAGE-SW] — Santa Posh : garde une copie de la page sur le téléphone pour la rouvrir sans réseau
+// [TIRAGE-SW] — Santa Posch : garde une copie de la page sur le téléphone pour la rouvrir sans réseau
 // Trigger    : enregistré par app.js à la première visite
 // Étapes     : installation → copie des fichiers du site ; ensuite réseau d'abord, copie en secours
 // Contraintes: ne touche qu'aux fichiers du site (jamais aux appels Supabase, d'une autre origine)

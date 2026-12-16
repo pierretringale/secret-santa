@@ -79,9 +79,9 @@ Vérifier ensuite avec les deux requêtes d'agrégats ci-dessus. Cette fonction 
 
 ---
 
-# Santa Posh, le Noël de la famille de Benji (dossier `santa-posh/`)
+# Santa Posch, le Noël de la famille de Benji (dossier `santa-posch/`)
 
-Deuxième tirage, pour la famille de Benji, en ligne à `https://pierretringale.github.io/secret-santa/santa-posh/`.
+Deuxième tirage, pour la famille de Benji, en ligne à `https://pierretringale.github.io/secret-santa/santa-posch/`.
 Même parcours, même mise en page et même code que le Noël des Darons ; seule la direction artistique change
 (dégradé envoyé par Benji, Fraunces italique et Manrope, paquet cadeau à l'attente).
 
@@ -103,3 +103,6 @@ from public.famille;                                  -- attendu : 0, nombre de 
 select count(*) from public.famille d join public.famille_exclusions e
   on (d.prenom = e.a and d.cible = e.b) or (d.prenom = e.b and d.cible = e.a);   -- attendu : 0
 ```
+
+`santa-posh/` ne contient qu'une redirection vers `santa-posch/` (première adresse, avec une faute, en ligne le 16/12/2026).
+Les clés de stockage et le cache gardent le préfixe `santa-posh` : un résultat déjà tiré reste lisible sur le téléphone.

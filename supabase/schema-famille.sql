@@ -1,4 +1,4 @@
--- Santa Posh (Noël de la famille de Benji) : structure et fonctions, à côté de celles du Noël des Darons (schema.sql),
+-- Santa Posch (Noël de la famille de Benji) : structure et fonctions, à côté de celles du Noël des Darons (schema.sql),
 -- dans le même projet Supabase. Tables et fonctions distinctes : les deux tirages ne se mélangent pas.
 -- Aucun prénom ici : ils s'insèrent par une requête directe dans l'éditeur SQL.
 -- Principe : les tables ne sont jamais lisibles depuis le navigateur.

@@ -1,4 +1,4 @@
-// [TIRAGE-FRONT] — Logique de la page Santa Posh (Noël de la famille de Benji) (copie adaptée de ../app.js)
+// [TIRAGE-FRONT] — Logique de la page Santa Posch (Noël de la famille de Benji) (copie adaptée de ../app.js)
 // Trigger    : ouverture de la page dans le navigateur
 // Étapes     : résultat local ? l'afficher : liste des prénoms → choix → attente ≥ 3 s → résultat
 // Même origine que le Noël des Darons : clés de stockage propres (santa-posh.*), sinon un participant
