@@ -1,7 +1,7 @@
-// [TIRAGE-FRONT] — Logique de la page du Noël de la famille (copie adaptée de ../app.js)
+// [TIRAGE-FRONT] — Logique de la page Santa Posh (Noël de la famille de Benji) (copie adaptée de ../app.js)
 // Trigger    : ouverture de la page dans le navigateur
 // Étapes     : résultat local ? l'afficher : liste des prénoms → choix → attente ≥ 3 s → résultat
-// Même origine que le Noël des Darons : clés de stockage propres (noel-famille.*), sinon un participant
+// Même origine que le Noël des Darons : clés de stockage propres (santa-posh.*), sinon un participant
 // des deux tirages verrait ici son résultat des Darons.
 // Contraintes: seulement liste_famille() et tirer_famille() ; jamais de console.log d'une cible ou d'un jeton
 // Cas limites: voir README.md section « Limites »
@@ -13,8 +13,8 @@ const SUPABASE_URL = "https://lpqoldonnylkufxiepgx.supabase.co";
 const SUPABASE_CLE = "sb_publishable_C8Vik1-qNG_ibamz62b_RA_z9uTeWrj";
 
 const ATTENTE_MIN_MS = 3000;
-const CLE_JETON = "noel-famille.jeton";
-const CLE_RESULTAT = "noel-famille.resultat";
+const CLE_JETON = "santa-posh.jeton";
+const CLE_RESULTAT = "santa-posh.resultat";
 
 const MESSAGES = {
   DEJA_TIRE: "Ce prénom a déjà tiré. Si ce n'était pas toi, préviens Benji.",
@@ -56,7 +56,7 @@ function ecrireStockage(cle, valeur) {
 
 function stockageDisponible() {
   try {
-    const test = "noel-famille.test";
+    const test = "santa-posh.test";
     window.localStorage.setItem(test, "1");
     window.localStorage.removeItem(test);
     return true;

@@ -79,9 +79,9 @@ Vérifier ensuite avec les deux requêtes d'agrégats ci-dessus. Cette fonction 
 
 ---
 
-# Le Noël de la famille (dossier `famille/`)
+# Santa Posh, le Noël de la famille de Benji (dossier `santa-posh/`)
 
-Deuxième tirage, pour la famille de Benji, en ligne à `https://pierretringale.github.io/secret-santa/famille/`.
+Deuxième tirage, pour la famille de Benji, en ligne à `https://pierretringale.github.io/secret-santa/santa-posh/`.
 Même parcours, même mise en page et même code que le Noël des Darons ; seule la direction artistique change
 (dégradé envoyé par Benji, Fraunces italique et Manrope, paquet cadeau à l'attente).
 
@@ -91,7 +91,7 @@ Même parcours, même mise en page et même code que le Noël des Darons ; seule
 - **Fonctions d'administration** (éditeur SQL seulement) : `generer_tirage_famille()`, `liberer_famille('Prénom')`,
   `ajouter_famille('Prénom', 'Conjoint')`. Elles marchent comme leurs équivalentes des Darons, décrites plus haut.
 - **Même origine que les Darons** (`pierretringale.github.io`) : la page range son jeton et son résultat sous
-  des clés `noel-famille.*`, et sa copie hors ligne sous `noel-famille-v1`, pour ne jamais lire ni effacer
+  des clés `santa-posh.*`, et sa copie hors ligne sous `santa-posh-v1`, pour ne jamais lire ni effacer
   ce que les Darons ont laissé sur un téléphone.
 
 Vérification par agrégats, sans afficher `cible` :

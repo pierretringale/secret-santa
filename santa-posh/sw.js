@@ -1,11 +1,11 @@
-// [TIRAGE-SW] — Noël de la famille : garde une copie de la page sur le téléphone pour la rouvrir sans réseau
+// [TIRAGE-SW] — Santa Posh : garde une copie de la page sur le téléphone pour la rouvrir sans réseau
 // Trigger    : enregistré par app.js à la première visite
 // Étapes     : installation → copie des fichiers du site ; ensuite réseau d'abord, copie en secours
 // Contraintes: ne touche qu'aux fichiers du site (jamais aux appels Supabase, d'une autre origine)
 // Cas limites: voir README.md section « Limites »
 
-// Même origine que le Noël des Darons : on ne touche qu'aux copies préfixées noel-famille-.
-const PREFIXE = "noel-famille-";
+// Même origine que le Noël des Darons : on ne touche qu'aux copies préfixées santa-posh-.
+const PREFIXE = "santa-posh-";
 const CACHE = PREFIXE + "v1";
 const FICHIERS = [
   "./",

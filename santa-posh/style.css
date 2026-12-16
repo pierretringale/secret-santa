@@ -1,4 +1,4 @@
-/* Le Noël de la famille : même mise en page que le Noël des Darons (../style.css), nouvelle direction artistique.
+/* Santa Posh (Noël de la famille de Benji) : même mise en page que le Noël des Darons (../style.css), nouvelle direction artistique.
    DA : le dégradé envoyé par Benji (ambre, corail, framboise, rose) en fond plein écran,
    Fraunces italique pour les titres, Manrope pour le texte, cartes blanc chaud, encre prune. */
 
@@ -90,7 +90,7 @@ h1:focus { outline: none; }
   font-family: var(--titre);
   font-style: italic;
   font-weight: 600;
-  font-size: 44px;
+  font-size: 54px;
   line-height: 1;
   letter-spacing: -0.5px;
   text-align: center;
