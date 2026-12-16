@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#E0244F">
+<title>Le Noël de la famille</title>
+<meta name="description" content="Secret Santa · Jeudi 24 décembre. Choisis ton prénom et lance le tirage.">
+
+<!-- Aperçu de partage (WhatsApp). -->
+<meta property="og:title" content="Le Noël de la famille">
+<meta property="og:description" content="Secret Santa · Jeudi 24 décembre. Choisis ton prénom et lance le tirage.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pierretringale.github.io/secret-santa/famille/">
+<meta property="og:image" content="https://pierretringale.github.io/secret-santa/famille/assets/vignette.jpg">
+<meta property="og:image:width" content="824">
+<meta property="og:image:height" content="824">
+
+<link rel="icon" href="assets/vignette.jpg">
+<link rel="preload" href="assets/fonts/fraunces-latin-600-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<!-- ============ ACCUEIL ============ -->
+<main class="ecran accueil" id="accueil" hidden>
+  <svg class="etoile" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="top:34px;left:30px"><use href="#etoile" fill="#FFF6EE"/></svg>
+  <svg class="etoile" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" style="top:96px;right:40px"><use href="#etoile" fill="#FFF6EE"/></svg>
+  <svg class="etoile" aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" style="top:160px;left:52px"><use href="#etoile" fill="#FFD7B8"/></svg>
+
+  <header class="entete">
+    <img class="vignette" src="assets/vignette.jpg" alt="" width="150" height="150">
+    <h1 class="titre-accueil" tabindex="-1">Le Noël de la famille</h1>
+    <div class="pastille">Secret Santa · Jeudi 24 décembre</div>
+  </header>
+
+  <section class="regles" aria-labelledby="titre-regles">
+    <h2 id="titre-regles">Les règles</h2>
+    <ol>
+      <li><span class="num" aria-hidden="true">1</span><span>Tu sélectionnes ton prénom.</span></li>
+      <li><span class="num" aria-hidden="true">2</span><span>Tu lances le tirage une seule fois.</span></li>
+      <li><span class="num" aria-hidden="true">3</span><span>Tu prépares un cadeau à la personne tirée. Budget : à fixer.</span></li>
+      <li><span class="num" aria-hidden="true">4</span><span>On garde le cadeau secret jusqu'au 24 décembre.</span></li>
+    </ol>
+  </section>
+
+  <section class="qui" aria-labelledby="titre-qui">
+    <h2 id="titre-qui">Qui es-tu ?</h2>
+    <div class="grille" id="grille"></div>
+    <p class="message" id="message" role="alert" hidden></p>
+  </section>
+
+  <p class="confirmation" id="confirmation" aria-live="polite">Tu es <strong id="prenom-choisi"></strong>. On ne tire qu'une fois, et seulement pour soi.</p>
+
+  <button type="button" class="lancer" id="lancer" disabled>
+    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="11" rx="2"/><path d="M2 7h20v3H2zM12 7v14"/><path d="M12 7C10 3 6 3 6.5 5.5 7 7 12 7 12 7zM12 7c2-4 6-4 5.5-1.5C17 7 12 7 12 7z"/></svg>
+    Lancer le tirage
+  </button>
+
+  <p class="note">Personne ne voit le résultat des autres. Pas même celui qui a monté le site.</p>
+</main>
+
+<!-- ============ ATTENTE ============ -->
+<main class="ecran attente" id="attente" hidden>
+  <svg class="etoile" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="top:70px;left:44px"><use href="#etoile" fill="#FFF6EE"/></svg>
+  <svg class="etoile" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" style="top:150px;right:50px"><use href="#etoile" fill="#FFD7B8"/></svg>
+  <svg class="etoile" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="bottom:120px;left:60px"><use href="#etoile" fill="#FFF6EE"/></svg>
+  <svg class="etoile" aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" style="bottom:190px;right:64px"><use href="#etoile" fill="#FFD7B8"/></svg>
+
+  <p class="surtitre">Le Noël de la famille</p>
+
+  <svg class="paquet bouge" role="img" aria-label="Un paquet cadeau qui se secoue" width="210" height="230" viewBox="0 0 210 230">
+    <rect x="34" y="96" width="142" height="118" rx="10" fill="rgba(255,255,255,0.16)" stroke="#FFF6EE" stroke-width="6"/>
+    <rect x="22" y="70" width="166" height="30" rx="8" fill="#FFF6EE"/>
+    <path d="M105 70v144" stroke="#3B0B24" stroke-width="16"/>
+    <path d="M105 68C88 30 52 26 58 50c4 16 47 18 47 18z" fill="none" stroke="#FFF6EE" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M105 68c17-38 53-42 47-18-4 16-47 18-47 18z" fill="none" stroke="#FFF6EE" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="105" cy="68" r="9" fill="#3B0B24" stroke="#FFF6EE" stroke-width="4"/>
+  </svg>
+
+  <div class="attente-bloc">
+    <h1 class="titre-attente" tabindex="-1">tirage au sort</h1>
+    <div class="points" aria-hidden="true"><span class="bouge"></span><span class="bouge"></span><span class="bouge"></span></div>
+  </div>
+
+  <p class="note-attente"><span id="prenom-attente"></span>, garde la page ouverte.</p>
+</main>
+
+<!-- ============ RÉSULTAT ============ -->
+<main class="ecran resultat" id="resultat" hidden>
+  <svg class="etoile" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="top:20px;left:18px"><use href="#etoile" fill="#FFF6EE"/></svg>
+  <svg class="etoile" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" style="top:112px;right:36px"><use href="#etoile" fill="#FFD7B8"/></svg>
+
+  <header class="resultat-entete">
+    <p class="surtitre">Le Noël de la famille</p>
+    <h1 class="titre-resultat" tabindex="-1"><span id="prenom-resultat"></span>, le sort a parlé.</h1>
+    <p class="offre">Tu offres un cadeau à</p>
+    <!-- Étoiles basses : de part et d'autre de cette ligne, jamais sur l'étiquette ni sur l'encadré. -->
+    <svg class="etoile" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="bottom:-2px;right:4px"><use href="#etoile" fill="#FFF6EE"/></svg>
+    <svg class="etoile" aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" style="bottom:4px;left:8px"><use href="#etoile" fill="#FFD7B8"/></svg>
+  </header>
+
+  <div class="etiquette">
+    <svg class="ruban" aria-hidden="true" width="90" height="64" viewBox="0 0 90 64"><path d="M30 62C10 40 20 8 52 6c20-1 34 12 30 26" fill="none" stroke="#FFF6EE" stroke-width="5" stroke-linecap="round"/></svg>
+    <div class="etiquette-carte">
+      <div class="etiquette-cadre">
+        <span class="trou" aria-hidden="true"></span>
+        <span class="pour">Pour</span>
+        <span class="cible" id="cible"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="infos">
+    <div><span class="infos-etiquette">Rendez-vous</span><span class="infos-valeur">Jeu. 24 déc.</span></div>
+    <div><span class="infos-etiquette">Budget</span><span class="infos-valeur">À fixer</span></div>
+  </div>
+
+  <p class="note">Pour revoir ce résultat, rouvre le lien sur ce téléphone.</p>
+</main>
+
+<!-- Forme d'étincelle partagée -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><path id="etoile" d="M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0 Z"/></defs>
+</svg>
+
+<noscript><p style="color:#FFF6EE;text-align:center;padding:24px">Active JavaScript pour lancer le tirage.</p></noscript>
+</body>
+</html>

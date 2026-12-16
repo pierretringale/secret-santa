@@ -1,0 +1,388 @@
+/* Le Noël de la famille : même mise en page que le Noël des Darons (../style.css), nouvelle direction artistique.
+   DA : le dégradé envoyé par Benji (ambre, corail, framboise, rose) en fond plein écran,
+   Fraunces italique pour les titres, Manrope pour le texte, cartes blanc chaud, encre prune. */
+
+@font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-latin-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("assets/fonts/manrope-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("assets/fonts/manrope-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("assets/fonts/manrope-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("assets/fonts/manrope-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("assets/fonts/manrope-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+:root {
+  --fond: #E0244F;          /* framboise, cœur du dégradé */
+  --blanc: #FFF6EE;         /* blanc chaud : texte et cartes */
+  --peche: #FFD7B8;
+  --prune: #3B0B24;         /* encre et bouton */
+  --prune-ombre: #1F0513;
+  --framboise: #D41A4C;
+  --ambre: #B85A12;
+  --secondaire: rgba(255, 246, 238, 0.86);
+  --filet: rgba(255, 246, 238, 0.55);
+  --titre: "Fraunces", Georgia, serif;
+  --texte: "Manrope", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--blanc);
+  font-family: var(--texte);
+}
+
+/* Le dégradé de Benji, fixé derrière tout l'écran (background-attachment: fixed ne marche pas sur iPhone).
+   Un voile prune en bas garde le texte lisible sur les zones pêche. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(59, 11, 36, 0.10) 0%, rgba(59, 11, 36, 0) 35%, rgba(59, 11, 36, 0.18) 75%, rgba(59, 11, 36, 0.38) 100%),
+    url("assets/aura.jpg") center / cover no-repeat,
+    var(--fond);
+}
+
+[hidden] { display: none !important; }
+
+button { font-family: inherit; }
+
+:focus-visible { outline: 3px solid var(--blanc); outline-offset: 3px; }
+h1:focus { outline: none; }
+
+/* Colonne centrée : 390 px au plus, toute la largeur en dessous. */
+.ecran {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 390px;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.etoile { position: absolute; pointer-events: none; filter: drop-shadow(0 0 6px rgba(255, 246, 238, 0.7)); }
+
+/* ---------------- Accueil ---------------- */
+
+.accueil { padding: 28px 22px 32px; gap: 20px; }
+
+.entete { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+
+.vignette {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--blanc);
+  box-shadow: 0 0 0 8px rgba(255, 246, 238, 0.18), 0 12px 40px rgba(59, 11, 36, 0.35);
+}
+
+.titre-accueil {
+  margin: 0;
+  font-family: var(--titre);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  text-align: center;
+  text-shadow: 0 2px 18px rgba(59, 11, 36, 0.25);
+}
+
+.pastille {
+  background: var(--blanc);
+  color: var(--framboise);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  padding: 7px 16px 6px;
+  border-radius: 999px;
+  transform: rotate(-2deg);
+}
+
+.regles {
+  background: var(--blanc);
+  color: var(--prune);
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 10px 30px rgba(59, 11, 36, 0.18);
+}
+
+.regles h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--framboise);
+}
+
+.regles ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.regles li { display: flex; gap: 10px; font-size: 15px; line-height: 1.4; }
+.regles .num { font-family: var(--titre); font-style: italic; font-weight: 600; font-size: 19px; line-height: 1.1; color: var(--framboise); width: 14px; flex-shrink: 0; }
+
+.qui { display: flex; flex-direction: column; gap: 12px; }
+
+.qui h2 {
+  margin: 0;
+  font-family: var(--titre);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; min-height: 50px; }
+
+.prenom {
+  height: 50px;
+  border: 2px solid var(--filet);
+  border-radius: 999px;
+  background: rgba(255, 246, 238, 0.10);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--blanc);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.prenom svg { display: none; flex-shrink: 0; }
+
+.prenom[aria-pressed="true"] {
+  border-color: var(--blanc);
+  background: var(--blanc);
+  color: var(--prune);
+  font-weight: 800;
+}
+.prenom[aria-pressed="true"] svg { display: block; }
+
+/* Prénom déjà tiré. */
+.prenom:disabled {
+  opacity: 0.45;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+/* Message d'erreur. */
+.message {
+  margin: 0;
+  border: 2px solid var(--blanc);
+  background: rgba(59, 11, 36, 0.45);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.confirmation {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: center;
+}
+.confirmation strong { font-family: var(--titre); font-style: italic; font-weight: 600; font-size: 18px; }
+/* Tant qu'aucun prénom n'est choisi, la phrase garde sa place sans s'afficher. */
+.confirmation.inactive { visibility: hidden; }
+
+.lancer {
+  height: 60px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--prune);
+  color: var(--blanc);
+  font-family: var(--titre);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--prune-ombre), 0 14px 30px rgba(59, 11, 36, 0.35);
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.lancer:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 var(--prune-ombre), 0 8px 20px rgba(59, 11, 36, 0.3); }
+
+/* Bouton inactif. */
+.lancer:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--secondaire);
+  text-align: center;
+}
+
+/* ---------------- Attente ---------------- */
+
+.attente {
+  padding: 40px 26px 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+}
+
+.surtitre {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: var(--blanc);
+}
+
+.paquet { animation: secoue 1.6s ease-in-out infinite; transform-origin: 50% 95%; max-width: 100%; height: auto; filter: drop-shadow(0 16px 30px rgba(59, 11, 36, 0.35)); }
+
+.attente-bloc { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+
+.titre-attente {
+  margin: 0;
+  font-family: var(--titre);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 46px;
+  line-height: 1.05;
+  text-align: center;
+}
+
+.points { display: flex; gap: 10px; }
+.points span { width: 12px; height: 12px; border-radius: 50%; background: var(--blanc); animation: point 1.4s infinite; }
+.points span:nth-child(2) { animation-delay: 0.2s; }
+.points span:nth-child(3) { animation-delay: 0.4s; }
+
+.note-attente { margin: 0; font-size: 14px; line-height: 1.45; color: var(--secondaire); text-align: center; }
+
+@keyframes secoue {
+  0%, 100% { transform: rotate(-7deg) translateY(0); }
+  25% { transform: rotate(0deg) translateY(-10px); }
+  50% { transform: rotate(7deg) translateY(0); }
+  75% { transform: rotate(0deg) translateY(-10px); }
+}
+@keyframes point { 0%, 80%, 100% { opacity: 0.3; } 40% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bouge { animation: none !important; }
+  .points span { opacity: 1; }
+}
+
+/* ---------------- Résultat ---------------- */
+
+.resultat {
+  padding: 44px 22px 32px;
+  align-items: center;
+  gap: 24px;
+}
+
+.resultat-entete {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.titre-resultat {
+  margin: 0;
+  font-family: var(--titre);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1.1;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.offre { margin: 0; font-size: 17px; font-weight: 500; }
+
+.etiquette {
+  position: relative;
+  width: 318px;
+  max-width: calc(100% - 16px);
+  margin-top: 18px;
+  transform: rotate(-4deg);
+}
+
+.ruban { position: absolute; top: -50px; left: 6px; }
+
+.etiquette-carte {
+  background: var(--blanc);
+  color: var(--prune);
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow: 0 8px 0 rgba(59, 11, 36, 0.35), 0 20px 40px rgba(59, 11, 36, 0.25);
+}
+
+.etiquette-cadre {
+  position: relative;
+  border: 2px dashed var(--prune);
+  border-radius: 14px;
+  padding: 26px 12px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.trou {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--framboise);
+}
+
+.pour { font-size: 13px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--framboise); }
+
+.cible {
+  font-family: var(--titre);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 64px;
+  line-height: 1;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.infos {
+  width: 100%;
+  margin-top: 14px;
+  border: 2px solid var(--blanc);
+  border-radius: 18px;
+  background: rgba(255, 246, 238, 0.10);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  padding: 14px 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.infos > div { display: flex; flex-direction: column; gap: 2px; }
+.infos-etiquette { font-size: 12px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; color: var(--peche); }
+.infos-valeur { font-size: 21px; font-weight: 800; }

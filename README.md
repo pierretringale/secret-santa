@@ -76,3 +76,30 @@ Vérifier ensuite avec les deux requêtes d'agrégats ci-dessus. Cette fonction 
 - Pierre a les clés de la base : le secret vis-à-vis de lui repose sur sa parole.
 - Offre gratuite Supabase : un projet sans activité pendant une semaine est mis en pause.
   Les résultats déjà tirés restent visibles sur les téléphones ; pour un nouveau tirage, Pierre réveille le projet depuis le dashboard.
+
+---
+
+# Le Noël de la famille (dossier `famille/`)
+
+Deuxième tirage, pour la famille de Benji, en ligne à `https://pierretringale.github.io/secret-santa/famille/`.
+Même parcours, même mise en page et même code que le Noël des Darons ; seule la direction artistique change
+(dégradé envoyé par Benji, Fraunces italique et Manrope, paquet cadeau à l'attente).
+
+- **Base** : le même projet Supabase `secret-santa`, avec ses propres tables (`famille`, `famille_exclusions`)
+  et ses propres fonctions, décrites dans `supabase/schema-famille.sql`. Les tables des Darons ne sont pas touchées.
+- **Fonctions appelées par la page** : `liste_famille()` et `tirer_famille(prénom, jeton)`.
+- **Fonctions d'administration** (éditeur SQL seulement) : `generer_tirage_famille()`, `liberer_famille('Prénom')`,
+  `ajouter_famille('Prénom', 'Conjoint')`. Elles marchent comme leurs équivalentes des Darons, décrites plus haut.
+- **Même origine que les Darons** (`pierretringale.github.io`) : la page range son jeton et son résultat sous
+  des clés `noel-famille.*`, et sa copie hors ligne sous `noel-famille-v1`, pour ne jamais lire ni effacer
+  ce que les Darons ont laissé sur un téléphone.
+
+Vérification par agrégats, sans afficher `cible` :
+
+```sql
+select count(*) filter (where cible is null), count(distinct cible), count(*) filter (where cible = prenom)
+from public.famille;                                  -- attendu : 0, nombre de participants, 0
+
+select count(*) from public.famille d join public.famille_exclusions e
+  on (d.prenom = e.a and d.cible = e.b) or (d.prenom = e.b and d.cible = e.a);   -- attendu : 0
+```
